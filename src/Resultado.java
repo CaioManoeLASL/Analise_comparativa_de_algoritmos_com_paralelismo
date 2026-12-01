@@ -1,0 +1,1 @@
+record Resultado(long ocorrencias, double ms) { }

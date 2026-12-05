@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Locale;
 
+/** Desenho de gráficos de barras/linhas com Java2D (Swing/AWT), sem bibliotecas externas. */
 final class Grafico {
     private Grafico() { }
 
@@ -16,7 +17,17 @@ final class Grafico {
 
     static BufferedImage desenhar(boolean barras, String titulo, String eixoX, String eixoY,
                                   List<String> cats, List<Serie> series, boolean log) {
-        int W = 1000, H = 620, ml = 95, mr = 30, mt = 65, mb = 125;
+        int ml = 95, mr = 30, mt = 65, mb = 125;
+        int W = Math.max(1000, ml + mr + 130 * cats.size());
+        Font fLeg = new Font(Font.SANS_SERIF, Font.PLAIN, 13);
+        FontMetrics fm0 = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB).createGraphics().getFontMetrics(fLeg);
+        int linhasLeg = 1, xx = 0;
+        for (Serie sr : series) {
+            int larg = 40 + fm0.stringWidth(sr.nome());
+            if (xx > 0 && xx + larg > W - ml - mr) { linhasLeg++; xx = 0; }
+            xx += larg;
+        }
+        int H = 620 + (linhasLeg - 1) * 22;
         BufferedImage img = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = img.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -54,11 +65,13 @@ final class Grafico {
             return mt + ph * (1 - f);
         };
 
+        // título e eixos
         g.setColor(Color.BLACK);
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
         centralizar(g, titulo, W / 2, 32);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
 
+        // grade horizontal + rótulos do eixo Y
         if (log) {
             for (double t = lo; t <= hi * 1.0001; t *= 10) linhaY(g, py.applyAsDouble(t), t, ml, pw);
         } else {
@@ -71,13 +84,19 @@ final class Grafico {
         gr.rotate(-Math.PI / 2);
         centralizar(gr, eixoY + (log ? " (escala log)" : ""), -(mt + ph / 2), 24);
         gr.dispose();
-        centralizar(g, eixoX, ml + pw / 2, mt + ph + 55);
+        centralizar(g, eixoX, ml + pw / 2, mt + ph + 62);
 
+        // dados
         int nc = Math.max(1, cats.size());
         double gw = (double) pw / nc;
         for (int c = 0; c < cats.size(); c++) {
             g.setColor(Color.BLACK);
-            centralizar(g, cats.get(c), (int) (ml + gw * (c + 0.5)), mt + ph + 20);
+            g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+            String[] partes = cats.get(c).split(" \\(", 2);
+            int cx = (int) (ml + gw * (c + 0.5));
+            centralizar(g, partes[0], cx, mt + ph + 20);
+            if (partes.length > 1) centralizar(g, "(" + partes[1], cx, mt + ph + 36);
+            g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         }
         for (int s = 0; s < series.size(); s++) {
             Serie sr = series.get(s);
@@ -114,15 +133,17 @@ final class Grafico {
                 }
             }
         }
-        
-        int lx = ml, ly = H - 28;
+        // legenda (quebra de linha quando não cabe)
+        int lx = ml, ly = mt + ph + 90;
         for (int s = 0; s < series.size(); s++) {
+            String nome = series.get(s).nome();
+            int larg = 40 + g.getFontMetrics().stringWidth(nome);
+            if (lx > ml && lx + larg > W - mr) { lx = ml; ly += 22; }
             g.setColor(CORES[s % CORES.length]);
             g.fillRect(lx, ly - 11, 14, 14);
             g.setColor(Color.BLACK);
-            String nome = series.get(s).nome();
             g.drawString(nome, lx + 20, ly);
-            lx += 40 + g.getFontMetrics().stringWidth(nome);
+            lx += larg;
         }
         g.dispose();
         return img;

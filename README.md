@@ -80,7 +80,110 @@ graficos  [--saida resultados] [--janela]               # refaz os gráficos a p
 Exemplo de saída do `contar` (`.\executar.bat contar textos\Dracula-165307.txt the`):
 
 ```text
-«PREENCHER: cole aqui a saída real do comando acima, no seu computador»
+Palavra: "the" | amostras por configuração: 5 (+1 aquecimento descartado) | núcleos lógicos: 12
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.jocl.LibUtils in an unnamed module (file:/C:/Users/USER/Downloads/contagem-palavras-paralelo/contagem-palavras-paralelo/lib/jocl-2_0_4.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+OpenCL: NVIDIA GeForce RTX 3050 (GPU) | inicialização: 289 ms (fora das medições)
+
+== MarioGalaxy (283645 bytes) ==
+  SerialCPU    -                  27 ocorrências | média 1,46 ms
+  ParallelCPU  threads=1          27 ocorrências | média 1,77 ms
+  ParallelCPU  threads=2          27 ocorrências | média 0,96 ms
+  ParallelCPU  threads=4          27 ocorrências | média 0,71 ms
+  ParallelCPU  threads=8          27 ocorrências | média 0,85 ms
+  ParallelCPU  threads=12         27 ocorrências | média 1,42 ms
+  ParallelGPU  chunk=32           27 ocorrências | média 0,63 ms
+  ParallelGPU  chunk=128          27 ocorrências | média 0,67 ms
+  ParallelGPU  chunk=512          27 ocorrências | média 0,82 ms
+  ParallelGPU  chunk=2048         27 ocorrências | média 1,18 ms
+
+== Pokemon (348019 bytes) ==
+  SerialCPU    -                1084 ocorrências | média 1,70 ms
+  ParallelCPU  threads=1        1084 ocorrências | média 1,71 ms
+  ParallelCPU  threads=2        1084 ocorrências | média 0,72 ms
+  ParallelCPU  threads=4        1084 ocorrências | média 0,56 ms
+  ParallelCPU  threads=8        1084 ocorrências | média 0,93 ms
+  ParallelCPU  threads=12       1084 ocorrências | média 0,99 ms
+  ParallelGPU  chunk=32         1084 ocorrências | média 0,57 ms
+  ParallelGPU  chunk=128        1084 ocorrências | média 0,77 ms
+  ParallelGPU  chunk=512        1084 ocorrências | média 0,70 ms
+  ParallelGPU  chunk=2048       1084 ocorrências | média 1,27 ms
+
+== GTA (482491 bytes) ==
+  SerialCPU    -                4070 ocorrências | média 1,48 ms
+  ParallelCPU  threads=1        4070 ocorrências | média 1,86 ms
+  ParallelCPU  threads=2        4070 ocorrências | média 1,01 ms
+  ParallelCPU  threads=4        4070 ocorrências | média 1,06 ms
+  ParallelCPU  threads=8        4070 ocorrências | média 1,03 ms
+  ParallelCPU  threads=12       4070 ocorrências | média 1,21 ms
+  ParallelGPU  chunk=32         4070 ocorrências | média 0,59 ms
+  ParallelGPU  chunk=128        4070 ocorrências | média 0,61 ms
+  ParallelGPU  chunk=512        4070 ocorrências | média 0,83 ms
+  ParallelGPU  chunk=2048       4070 ocorrências | média 1,52 ms
+
+== Dracula (890389 bytes) ==
+  SerialCPU    -                8104 ocorrências | média 2,71 ms
+  ParallelCPU  threads=1        8104 ocorrências | média 3,36 ms
+  ParallelCPU  threads=2        8104 ocorrências | média 2,27 ms
+  ParallelCPU  threads=4        8104 ocorrências | média 1,48 ms
+  ParallelCPU  threads=8        8104 ocorrências | média 1,37 ms
+  ParallelCPU  threads=12       8104 ocorrências | média 1,53 ms
+  ParallelGPU  chunk=32         8104 ocorrências | média 0,67 ms
+  ParallelGPU  chunk=128        8104 ocorrências | média 0,63 ms
+  ParallelGPU  chunk=512        8104 ocorrências | média 0,94 ms
+  ParallelGPU  chunk=2048       8104 ocorrências | média 1,44 ms
+
+== MobyDick (1276285 bytes) ==
+  SerialCPU    -               14727 ocorrências | média 3,92 ms
+  ParallelCPU  threads=1       14727 ocorrências | média 4,76 ms
+  ParallelCPU  threads=2       14727 ocorrências | média 2,69 ms
+  ParallelCPU  threads=4       14727 ocorrências | média 1,89 ms
+  ParallelCPU  threads=8       14727 ocorrências | média 1,67 ms
+  ParallelCPU  threads=12      14727 ocorrências | média 2,22 ms
+  ParallelGPU  chunk=32        14727 ocorrências | média 1,06 ms
+  ParallelGPU  chunk=128       14727 ocorrências | média 1,07 ms
+  ParallelGPU  chunk=512       14727 ocorrências | média 1,38 ms
+  ParallelGPU  chunk=2048      14727 ocorrências | média 1,89 ms
+
+== DonQuixote (2225840 bytes) ==
+  SerialCPU    -                 188 ocorrências | média 6,92 ms
+  ParallelCPU  threads=1         188 ocorrências | média 7,59 ms
+  ParallelCPU  threads=2         188 ocorrências | média 4,26 ms
+  ParallelCPU  threads=4         188 ocorrências | média 2,83 ms
+  ParallelCPU  threads=8         188 ocorrências | média 2,44 ms
+  ParallelCPU  threads=12        188 ocorrências | média 2,07 ms
+  ParallelGPU  chunk=32          188 ocorrências | média 2,05 ms
+  ParallelGPU  chunk=128         188 ocorrências | média 1,74 ms
+  ParallelGPU  chunk=512         188 ocorrências | média 1,94 ms
+  ParallelGPU  chunk=2048        188 ocorrências | média 2,66 ms
+
+== Combinado_x10 (55066750 bytes) ==
+  SerialCPU    -              282000 ocorrências | média 162,05 ms
+  ParallelCPU  threads=1      282000 ocorrências | média 177,76 ms
+  ParallelCPU  threads=2      282000 ocorrências | média 92,49 ms
+  ParallelCPU  threads=4      282000 ocorrências | média 53,97 ms
+  ParallelCPU  threads=8      282000 ocorrências | média 33,57 ms
+  ParallelCPU  threads=12     282000 ocorrências | média 28,26 ms
+  ParallelGPU  chunk=32       282000 ocorrências | média 29,29 ms
+  ParallelGPU  chunk=128      282000 ocorrências | média 32,28 ms
+  ParallelGPU  chunk=512      282000 ocorrências | média 45,99 ms
+  ParallelGPU  chunk=2048     282000 ocorrências | média 36,14 ms
+
+== Combinado_x40 (220267000 bytes) ==
+  SerialCPU    -             1128000 ocorrências | média 654,65 ms
+  ParallelCPU  threads=1     1128000 ocorrências | média 708,98 ms
+  ParallelCPU  threads=2     1128000 ocorrências | média 377,04 ms
+  ParallelCPU  threads=4     1128000 ocorrências | média 209,47 ms
+  ParallelCPU  threads=8     1128000 ocorrências | média 123,20 ms
+  ParallelCPU  threads=12    1128000 ocorrências | média 93,26 ms
+  ParallelGPU  chunk=32      1128000 ocorrências | média 119,43 ms
+  ParallelGPU  chunk=128     1128000 ocorrências | média 107,12 ms
+  ParallelGPU  chunk=512     1128000 ocorrências | média 153,11 ms
+  ParallelGPU  chunk=2048    1128000 ocorrências | média 130,81 ms
+
 ```
 
 `--janela` abre os gráficos em uma janela Swing com uma aba por gráfico. Se não houver GPU/OpenCL, a versão
